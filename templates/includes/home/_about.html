@@ -1,0 +1,107 @@
+{% load static %}
+<section class="about-section pb-120" data-aos="zoom-out" data-aos-delay="800">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Sol: Şəkil + Təcrübə -->
+            <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+                <div class="position-relative">
+                    {% if about %}
+                    <img src="{{ about.about_image.url }}" 
+                         alt="Dr. Günay Rəhimova – Aritmoloq Kardioloq" 
+                         class="img-fluid rounded-3 shadow-sm">
+                    {% else %}
+                    <img src="https://st2.depositphotos.com/4431055/11871/i/950/depositphotos_118713284-stock-photo-attractive-young-female-doctor.jpg" 
+                         alt="Dr. Günay Rəhimova – Aritmoloq Kardioloq" 
+                         class="img-fluid rounded-3 shadow-sm">
+                    {% endif %}
+
+                    <div class="d-flex flex-wrap flex-column position-absolute years-of-experience bg-white p-3 rounded-3 shadow-sm">
+                        <span style="color: #000;" class="years-experience-of-number fw-bold font-Syne leading-none d-inline-block position-relative">
+                            {% if about %}
+                            {{ about.year }}
+                            {% else %}
+                            12+
+                            {% endif %}
+                        </span>
+                        <span style="color: #000;" class="strock-text small fw-medium">
+                            İllik təcrübə
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ: Mətn və Statistikalar -->
+            <div class="col-12 col-lg-6 about-grid-space-right">
+                <div class="fw-bold font-Syne leading-none d-flex flex-wrap flex-column gap-y-2">
+                    <span class="text-warning text-xl">Salam, mən</span>
+                    <h3 class="section-title circle-shape text-dark position-relative">
+                        {% if about %}
+                        {{ about.title|safe }}
+                        {% else %}
+                        Dr. Günay Rəhimova, <br> Aritmoloq Kardioloq
+                        {% endif %}
+                    </h3>
+
+                    <h4 class="based-in-german-title text-dark mt-3">Bakı, Azərbaycan</h4>
+                    <p class="paragraph mb-5">
+                        {% if about %}
+                        {{ about.description|safe }}
+                        {% else %}
+                        Ürək ritm pozğunluqlarının (aritmiya) diaqnostikası və müalicəsində ixtisaslaşmış həkiməm. 
+                        Elektrofizioloji müayinələrdən tutmuş kateter ablasiyası və pacemaker implantasiyasına qədər 
+                        ən müasir üsullarla pasiyentlərimin sağlamlığını qoruyuram. Hər bir pasiyentə fərdi yanaşma 
+                        və elmi əsaslı müalicə təklif edirəm.
+                        {% endif %}
+                    </p>
+
+                    <!-- Statistikalar -->
+                    <ul class="award-lists d-flex flex-wrap p-0 list-unstyled gap-4">
+                        {% if about %}
+                        {% for item in about.aboutitem_set.all %}
+                            <li class="award-lists-item text-center">
+                                <span class="text-primary text-32 fw-bold font-Syne position-relative d-block">
+                                    {{ item.num }}
+                                </span>
+                                <p class="paragraph mb-0 text-muted small">
+                                    {{ item.num_text }}
+                                </p>
+                            </li>
+                        {% endfor %}
+                        {% else %}
+                        <li class="award-lists-item text-center">
+                            <span class="text-primary text-32 fw-bold font-Syne position-relative d-block">150+</span>
+                            <p class="paragraph mb-0 text-muted small">Uğurlu əməliyyat</p>
+                        </li>
+                        <li class="award-lists-item text-center">
+                            <span class="text-primary text-32 fw-bold font-Syne position-relative d-block">8</span>
+                            <p class="paragraph mb-0 text-muted small">Sertifikat</p>
+                        </li>
+                        <li class="award-lists-item text-center">
+                            <span class="text-primary text-32 fw-bold font-Syne position-relative d-block">500+</span>
+                            <p class="paragraph mb-0 text-muted small">Müayinə olunan pasiyent</p>
+                        </li>
+                        {% endif %}
+                    </ul>
+                     <div class="d-flex flex-wrap">
+                                <a href="{% url 'about' %}" class="d-flex flex-wrap align-items-center btn-primary">Ətraflı
+                                    <span class="d-inline-block animate-arrow-up">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </span>
+                                </a>
+                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Font Awesome CDN (HEAD bölməsinə əlavə edin) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />

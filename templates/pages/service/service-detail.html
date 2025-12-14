@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+{% block meta %}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-device-width, initial-scale=1.0" />
+<title>{{ service_seo.meta_title|default:"Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi" }}</title>
+
+{% if service_seo.logo %}
+	<link rel="icon" href="{{ service_seo.logo.url }}" type="image/png" />
+{% else %}
+	<link rel="icon" href="{% static 'images/default-logo.png' %}" type="image/png" />
+{% endif %}
+
+<meta name="description" content="{{ service_seo.meta_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta name="keywords" content="{{ service_seo.meta_keywords|default:'Dr. Günay Rəhimova, aritmoloq, kardioloq, ürək, aritmiya, ürək ritmi, kardiologiya, ürək həkimi, aritmiya müalicəsi, EKG, Holter' }}" />
+<link rel="canonical" href="{{ service_seo.canonical_url|default:request.build_absolute_uri }}" />
+<meta name="robots" content="{% if service_seo.no_index %}noindex{% else %}index{% endif %}, {% if service_seo.no_follow %}nofollow{% else %}follow{% endif %}" />
+
+<!-- Open Graph Meta -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi" />
+<meta property="og:title" content="{{ service_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta property="og:description" content="{{ service_seo.og_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% if service_seo %}
+	<meta property="og:image" content="{{ service_seo.og_image }}" />
+	<meta property="og:image:alt" content="{{ service_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% endif %}
+<meta property="og:url" content="{{ service_seo.canonical_url|default:request.build_absolute_uri }}" />
+
+<!-- Twitter Meta -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@alisaclub" />
+<meta name="twitter:title" content="{{ service_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta name="twitter:description" content="{{ service_seo.og_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% if service_seo %}
+	<meta name="twitter:image" content="{{ service_seo.twitter_image }}" />
+{% endif %}
+
+<meta name="author" content="Dr. Günay Rəhimova" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="theme-color" content="#2196f3" />
+{% endblock %}
+{% block content %}
+<!-- Hero Section Start -->
+<section class="bg-secondary pt-20">
+    <div class="max-w-1075 mx-auto banner-contents" data-aos="flip-down" data-aos-delay="300">
+        <div class="grid grid-cols-1">
+            <h4 class="text-dark fw-bold font-Syne leading-snug banner-title max-w-950 mb-12">
+                {{ service.title }}
+            </h4>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+
+<section class="bg-white blog-details-section pb-120">
+    <div class="max-w-1075 mx-auto banner-contents">
+        <div class="grid grid-cols-1 mb-12">
+            <ul class="d-flex flex-wrap list-unstyled blog-clients-info">
+                {% if service.price %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Qiymət</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none">{{ service.price }}</h4>
+                </li>
+                {% endif %}
+                {% if service.availability %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Mövcudluq</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none">
+                        {% if service.availability == 'online' %}Yalnız Online
+                        {% elif service.availability == 'offline' %}Yalnız Offline
+                        {% else %}Online və Offline{% endif %}
+                    </h4>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        {% if service.description %}
+        <div class="blog-content mb-8">
+            <h5 class="text-dark fw-bold mb-4">Təsvir</h5>
+            <p>{{ service.description }}</p>
+        </div>
+        {% endif %}
+        
+        {% if service.detailed_description %}
+        <div class="blog-content mb-8">
+            {{ service.detailed_description|safe }}
+        </div>
+        {% endif %}
+
+        <div class="d-inline-flex justify-content-between flex-column flex-md-row gap-4 gap-md-0 w-100">
+            <div class="d-inline-flex gap-4 align-items-center">
+                <span class="text-black-text-800 text-sm fw-normal font-Inter leading-tight">Paylaş:</span>
+                <ul class="d-inline-flex gap-sm-4 list-unstyled p-0 m-0">
+                    <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Facebook-da paylaş"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ service.title|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Twitter-də paylaş"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="https://wa.me/?text={{ service.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="WhatsApp-da paylaş"><i class="fab fa-whatsapp"></i></a></li>
+                    <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="LinkedIn-də paylaş"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            {% if service.tags.all %}
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-md-end">
+                {% for tag in service.tags.all %}
+                    <span class="text-xs fw-medium font-Inter leading-none px-4 py-2 rounded-40 portfolio-tag-link">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Related Services Section -->
+{% if related_services %}
+<section class="bg-white pb-120">
+    <div class="container">
+        <div class="row">
+            <div class="col-12" data-aos="flip-down">
+                <div class="fw-bold font-Syne text-center leading-none flex flex-wrap flex-column gap-y-2 mb-10">
+                    <span class="text-warning text-xl">Xidmətlər</span>
+                    <h3 class="section-title text-dark">Əlaqəli <span class="position-relative circle-shape">xidmət</span>lər</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for item in related_services %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                <div class="service-card p-4 rounded-20 h-100">
+                    {% if item.icon %}
+                    <div class="mb-4">
+                        <i class="{{ item.icon }} {{ item.icon_color }} fa-3x"></i>
+                    </div>
+                    {% endif %}
+                    <h4 class="fw-bold font-Syne mb-3">{{ item.title }}</h4>
+                    <p class="text-sm mb-3">{{ item.description|truncatewords:20 }}</p>
+                    {% if item.price %}
+                    <p class="fw-bold text-primary mb-3">{{ item.price }}</p>
+                    {% endif %}
+                    <a href="{% url 'service_detail' item.slug %}" class="btn-primary-outline">Daha ətraflı</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

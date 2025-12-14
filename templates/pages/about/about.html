@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section style="margin-top: 83px;" class="bg-secondary pt-20 pb-120" data-aos="zoom-in">
+    <div class="container">
+        <div class="about-grid">
+            {% if about_page and about_page.image %}
+            <img class="mx-auto" src="{{ about_page.image.url }}" alt="{% if about_page.name %}{{ about_page.name }}{% else %}Dr. Günay Rəhimova{% endif %}">
+            {% else %}
+            <img class="mx-auto" src="https://i.pinimg.com/originals/2a/12/5c/2a125c7aa0d47538b857291fa0901286.jpg" alt="Dr. Günay Rəhimova">
+            {% endif %}
+            <div class="fw-bold font-Syne leading-none d-flex flex-wrap flex-column gap-y-2">
+                <span class="text-warning text-xl">{% if about_page and about_page.subtitle %}{{ about_page.subtitle }}{% else %}Haqqımda{% endif %}</span>
+                <h3 class="text-dark section-title">
+                    {% if about_page and about_page.name %}{{ about_page.name }}{% else %}Dr. Günay Rəhimova{% endif %}
+                </h3>
+
+                <h4 class="text-dark text-2xl mt-3 mb-4">{% if about_page and about_page.position %}{{ about_page.position }}{% else %}Aritmoloq Kardioloq{% endif %}</h4>
+                <p class="text-dark text-xl fw-bold font-Syne leading-7 mb-6">
+                    {% if about_page and about_page.intro_text %}{{ about_page.intro_text }}{% else %}Aritmiya və ürək ritm pozğunluqlarının müalicəsində 12+ illik təcrübəyə malikəm. Hər pasiyentə fərdi yanaşma və ən müasir üsullarla xidmət göstərirəm.{% endif %}
+                </p>
+                <p class="paragraph mb-6">
+                    {% if about_page and about_page.description %}{{ about_page.description }}{% else %}Mən sizin sağlamlığınızı qorumaq üçün burdayam. Elektrofizioloji müayinə, kateter ablasiyası, pacemaker və ICD implantasiyası kimi qabaqcıl üsullarla hər bir pasiyentin həyat keyfiyyətini yüksəldirəm. Elmi əsaslı, dəqiq və inamla müalicə təklif edirəm.{% endif %}
+                </p>
+
+                <div>
+                    {% if about_page and about_page.signature %}
+                    <img src="{{ about_page.signature.url }}" alt="{% if about_page.name %}{{ about_page.name }}{% else %}Dr. Günay Rəhimova{% endif %} imzası">
+                    {% else %}
+                    <img src="{% static 'assets/images/signature-gunay.svg' %}" alt="Dr. Günay Rəhimova imzası">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Haqqımda Bölməsi Son -->
+
+<!-- Təcrübə və Vizyon Bölməsi -->
+<section class="bg-white py-120 overflow-x-hidden">
+    <div class="container" data-aos="zoom-out">
+        <div class="about-grid-section-two">
+            <div class="fw-bold font-Syne leading-none d-flex flex-wrap flex-column gap-y-2">
+                <h3 class="text-dark section-title mb-5">
+                    {% if about_page and about_page.vision_title %}{{ about_page.vision_title }}{% else %}Vizyonum: Sağlam Ürəklər, Xoşbəxt Həyatlar{% endif %}
+                </h3>
+                <p class="paragraph mb-7">
+                    {% if about_page and about_page.vision_description %}{{ about_page.vision_description }}{% else %}Məqsədim hər bir pasiyentin ürək ritmini bərpa edərək, onlara aktiv, qorxusuz və keyfiyyətli həyat bəxş etməkdir. Bu yolda ən müasir texnologiyalar, elmi yanaşma və səmimi qayğı ilə xidmət göstərirəm.{% endif %}
+                </p>
+
+                <ul class="award-lists d-flex flex-wrap p-0 list-unstyled">
+                    <li class="award-lists-item">
+                        <span class="text-dark text-32 fw-bold font-Syne position-relative">{% if about_page and about_page.stat1_number %}{{ about_page.stat1_number }}{% else %}1500+{% endif %}</span>
+                        <p class="paragraph">{% if about_page and about_page.stat1_text %}{{ about_page.stat1_text }}{% else %}Uğurlu əməliyyat{% endif %}</p>
+                    </li>
+                    <li class="award-lists-item">
+                        <span class="text-dark text-32 fw-bold font-Syne position-relative">{% if about_page and about_page.stat2_number %}{{ about_page.stat2_number }}{% else %}98%{% endif %}</span>
+                        <p class="paragraph">{% if about_page and about_page.stat2_text %}{{ about_page.stat2_text }}{% else %}Pasiyent məmnuniyyəti{% endif %}</p>
+                    </li>
+                    <li class="award-lists-item">
+                        <span class="text-dark text-32 fw-bold font-Syne position-relative">{% if about_page and about_page.stat3_number %}{{ about_page.stat3_number }}{% else %}12+{% endif %}</span>
+                        <p class="paragraph">{% if about_page and about_page.stat3_text %}{{ about_page.stat3_text }}{% else %}İllik təcrübə{% endif %}</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="d-flex flex-column justify-content-end">
+                <div class="d-flex flex-wrap flex-column years-of-experience mb-12">
+                    <span class="years-experience-of-number text-dark fw-bold font-Syne leading-none d-inline-block position-relative">{% if about_page and about_page.experience_years %}{{ about_page.experience_years }}{% else %}12+{% endif %}</span>
+                    <span class="strock-text">{% if about_page and about_page.experience_text %}{{ about_page.experience_text }}{% else %}İllik <br> təcrübə{% endif %}</span>
+                </div>
+
+                <div class="bg-dark d-flex flex-wrap justify-content-between align-items-end say-hello-contact-box">
+                    <div class="d-flex flex-column flex-wrap gap-y-2">
+                        <span class="text-warning text-lg fw-normal leading-none">{% if about_page and about_page.contact_label %}{{ about_page.contact_label }}{% else %}ƏLAQƏ YARADIN!{% endif %}</span>
+                        <h4 class="text-white text-2xl fw-bold font-Syne leading-none mb-0">
+                            {% if about_page and about_page.contact_email %}{{ about_page.contact_email }}{% else %}dr.gunay@cardio.az{% endif %}
+                        </h4>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-end">
+                        <a href="mailto:{% if about_page and about_page.contact_email %}{{ about_page.contact_email }}{% else %}dr.gunay@cardio.az{% endif %}" class="animate-arrow-up">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 34L34 14" stroke="#FFB646" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M14 14H34V34" stroke="#FFB646" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Təcrübə Bölməsi Son -->
+
+<!-- Video Bölməsi -->
+<div class="bg-white pb-120">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="position-relative" data-aos="zoom-in-up">
+                    {% if about_page and about_page.video_image %}
+                    <img class="rounded-2xl" src="{{ about_page.video_image.url }}" alt="Aritmiya müalicəsi videosu">
+                    {% else %}
+                    <img class="rounded-2xl" src="{% static 'assets/images/video/video.png' %}" alt="Aritmiya müalicəsi videosu">
+                    {% endif %}
+                    <a href="{% if about_page and about_page.video_url %}{{ about_page.video_url }}{% else %}https://youtu.be/P3Eq0zmsAE0?si=DO3lH1zhhktxklMr{% endif %}" class="video-popup play-button">
+                        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="fill-primary group-hover:fill-yellow transition-all duration-300" cx="50" cy="50" r="50" />
+                            <path class="stroke-black-800 group-hover:stroke-white" d="M43 41L57 50L43 59V41Z" stroke-opacity="0.9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Video Bölməsi Son -->
+
+{% include "includes/home/_tabs.html" %}
+{% include "includes/home/_feedback.html" %}
+
+{% endblock %}

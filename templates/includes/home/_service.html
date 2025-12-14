@@ -1,0 +1,181 @@
+{% load static %}
+<section class="py-120">
+    <div class="container">
+
+        <!-- Başlıq -->
+        <div class="row mb-12 align-items-center" data-aos="fade-up" data-aos-delay="400">
+            <div class="col-12 col-lg-6">
+                <div class="fw-bold font-Syne lh-1 d-flex flex-wrap flex-column gap-y-2">
+                    <span class="text-warning text-xl">Xidmətlər</span>
+                    <h3 class="text-dark section-title position-relative circle-shape">
+                        {% if service %}
+                            {{ service.title }}
+                        {% else %}
+                            İxtisaslarım
+                        {% endif %}
+                    </h3>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <p class="paragraph">
+                    {% if service %}
+                        {{ service.description }}
+                    {% else %}
+                        Müasir aritmologiya sahəsində ən son diaqnostika və müalicə metodlarını tətbiq edərək ürək ritm pozğunluqlarının effektiv idarə edilməsini təmin edirəm.
+                        Pasiyentlərimə fərdi yanaşma və yüksək peşəkarlıqla xidmət göstərirəm.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-xl-8">
+                <div class="row row-gap-24">
+                    {% if home_services %}
+                        {% for service in home_services %}
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:1 }}00">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="{{ service.icon }} {{ service.icon_color }}" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="{% url 'service_detail' service.slug %}" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        {{ service.title|linebreaksbr }}
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Default xidmətlər -->
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-heartbeat text-danger" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        Elektrofizioloji <br /> müayinə
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="700">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-burn text-danger" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        Kateter <br /> ablasiyası
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="900">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-microchip text-primary" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        Pacemaker <br /> implantasiyası
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="1100">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-bolt text-warning" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        ICD <br /> implantasiyası
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="1300">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-bolt-lightning text-warning" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        Kardioversiya <br /> (elektrik)
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="service-card" data-aos="fade-up" data-aos-delay="1500">
+                                <div class="d-flex flex-wrap align-items-center justify-content-center service-icon">
+                                    <i class="fas fa-stethoscope text-success" style="font-size: 28px; opacity: 0.9;"></i>
+                                </div>
+                                <h4>
+                                    <a href="#" class="d-flex flex-wrap align-items-end justify-content-between fw-bold text-xl font-Syne service-card-link">
+                                        Aritmologiya <br /> konsultasiyası
+                                        <span class="animate-arrow-up">
+                                            <i class="fas fa-arrow-up text-primary"></i>
+                                        </span>
+                                    </a>
+                                </h4>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Əlaqə Kartı -->
+            <div class="col-12 col-xl-4" data-aos="zoom-in" data-aos-delay="1000">
+                <div class="bg-dark d-flex flex-wrap flex-column justify-content-between service-contact-card p-4 rounded-3 shadow-sm">
+                    <div class="d-flex flex-wrap justify-content-end mb-4">
+                        <a href="contact.html" class="animate-arrow-up d-inline-block p-3 bg-warning bg-opacity-10 rounded-circle">
+                            <i class="fas fa-arrow-up text-warning" style="font-size: 42px;"></i>
+                        </a>
+                    </div>
+
+                    <div class="d-flex flex-column flex-wrap gap-y-3">
+    <span class="text-warning text-lg fw-normal lh-1">SALAM DEYİN!</span>
+    <h4 class="text-white fw-bold font-Syne lh-1 say-hello-email"
+        style="font-size: clamp(14px, 4vw, 26px); word-break: break-all; line-height: 1.2;">
+        {% if contact %}{{ contact.email }}{% else %}dr.gunay@cardio.az{% endif %}
+    </h4>
+    <p class="text-white-50 small mb-0">
+        {% if service %}
+            {{ service.say_me }}
+        {% else %}
+            Ürək ritm pozğunluqları ilə bağlı suallarınız üçün əlaqə saxlayın.
+        {% endif %}
+    </p>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Font Awesome 6 CDN (HEAD bölməsinə əlavə edin) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section Start -->
+<section style="margin-top: 20px;" class="bg-secondary pt-20">
+    <div class="max-w-1075 mx-auto banner-contents" data-aos="flip-down" data-aos-delay="300">
+        <div class="grid grid-cols-1">
+            {% if campaign.badge_type %}
+            <div class="mb-4">
+                <span class="badge bg-{{ campaign.gradient_color }} text-white px-4 py-2 rounded-pill">
+                    {% if campaign.badge_type == 'popular' %}Populyar
+                    {% elif campaign.badge_type == 'free' %}Pulsuz
+                    {% elif campaign.badge_type == 'new' %}Yeni
+                    {% elif campaign.badge_type == 'limited' %}Məhdud{% endif %}
+                </span>
+            </div>
+            {% endif %}
+            <h4 class="text-dark fw-bold font-Syne leading-snug banner-title max-w-950 mb-12">
+                {{ campaign.title }}
+            </h4>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+
+<section class="bg-white blog-details-section pb-120">
+    <div class="max-w-1075 mx-auto banner-contents">
+        <div class="grid grid-cols-1 mb-12">
+            <ul class="d-flex flex-wrap list-unstyled blog-clients-info">
+                {% if campaign.original_price or campaign.discounted_price %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Qiymət</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none">
+                        {% if campaign.original_price %}
+                        <span class="text-decoration-line-through text-muted me-2">{{ campaign.original_price }} AZN</span>
+                        {% endif %}
+                        {% if campaign.discounted_price %}
+                        <span class="text-primary">{{ campaign.discounted_price }} AZN</span>
+                        {% endif %}
+                    </h4>
+                </li>
+                {% endif %}
+                {% if campaign.discount_percentage %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Endirim</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none text-success">{{ campaign.discount_percentage }}%</h4>
+                </li>
+                {% endif %}
+                {% if campaign.end_date %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Bitmə tarixi</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none">{{ campaign.end_date }}</h4>
+                </li>
+                {% endif %}
+                {% if campaign.remaining_slots %}
+                <li class="d-d-flex flex-wrap flex-column gap-3">
+                    <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Qalan yerlər</span>
+                    <h4 class="text-dark text-15 fw-bold font-sans leading-none text-danger">{{ campaign.remaining_slots }}</h4>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        {% if campaign.description %}
+        <div class="blog-content mb-8">
+            <h5 class="text-dark fw-bold mb-4">Təsvir</h5>
+            <p>{{ campaign.description }}</p>
+        </div>
+        {% endif %}
+        
+        {% if campaign.detailed_description %}
+        <div class="blog-content mb-8">
+            {{ campaign.detailed_description|safe }}
+        </div>
+        {% endif %}
+        
+        {% if campaign.additional_info %}
+        <div class="blog-content mb-8">
+            <h5 class="text-dark fw-bold mb-4">Əlavə məlumat</h5>
+            <p>{{ campaign.additional_info }}</p>
+        </div>
+        {% endif %}
+        
+        {% if campaign.button_url and campaign.button_text %}
+        <div class="mb-8">
+            <a href="{% url 'contact' %}" class="btn-primary">{{ campaign.button_text }}</a>
+        </div>
+        {% endif %}
+
+        <div class="d-inline-flex justify-content-between flex-column flex-md-row gap-4 gap-md-0 w-100">
+            <div class="d-inline-flex gap-4 align-items-center">
+                <span class="text-black-text-800 text-sm fw-normal font-Inter leading-tight">Paylaş:</span>
+                <ul class="d-inline-flex gap-sm-4 list-unstyled p-0 m-0">
+                    <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Facebook-da paylaş"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ campaign.title|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Twitter-də paylaş"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="https://wa.me/?text={{ campaign.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="WhatsApp-da paylaş"><i class="fab fa-whatsapp"></i></a></li>
+                    <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="LinkedIn-də paylaş"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            {% if campaign.tags.all %}
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-md-end">
+                {% for tag in campaign.tags.all %}
+                    <span class="text-xs fw-medium font-Inter leading-none px-4 py-2 rounded-40 portfolio-tag-link">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Related Campaigns Section -->
+{% if related_campaigns %}
+<section class="bg-white pb-120">
+    <div class="container">
+        <div class="row">
+            <div class="col-12" data-aos="flip-down">
+                <div class="fw-bold font-Syne text-center leading-none flex flex-wrap flex-column gap-y-2 mb-10">
+                    <span class="text-warning text-xl">Kampaniyalar</span>
+                    <h3 class="section-title text-dark">Əlaqəli <span class="position-relative circle-shape">kampaniya</span>lar</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for item in related_campaigns %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                <div class="campaign-card p-4 rounded-20 h-100 bg-gradient-{{ item.gradient_color }}">
+                    {% if item.badge_type %}
+                    <span class="badge bg-white text-dark mb-3">
+                        {% if item.badge_type == 'popular' %}Populyar
+                        {% elif item.badge_type == 'free' %}Pulsuz
+                        {% elif item.badge_type == 'new' %}Yeni
+                        {% elif item.badge_type == 'limited' %}Məhdud{% endif %}
+                    </span>
+                    {% endif %}
+                    {% if item.icon %}
+                    <div class="mb-4">
+                        <i class="{{ item.icon }} fa-3x"></i>
+                    </div>
+                    {% endif %}
+                    <h4 class="fw-bold font-Syne mb-3">{{ item.title }}</h4>
+                    <p class="text-sm mb-3">{{ item.description|truncatewords:15 }}</p>
+                    {% if item.discount_percentage %}
+                    <p class="fw-bold text-success mb-2">{{ item.discount_percentage }}% endirim</p>
+                    {% endif %}
+                    {% if item.discounted_price %}
+                    <p class="fw-bold mb-3">{{ item.discounted_price }} AZN</p>
+                    {% endif %}
+                    <a href="{% url 'campaign_detail' item.slug %}" class="btn-primary-outline">Daha ətraflı</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% load static %}
+{% block meta %}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-device-width, initial-scale=1.0" />
+<title>{{ blog_seo.meta_title|default:"Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi" }}</title>
+
+{% if blog_seo.logo %}
+	<link rel="icon" href="{{ blog_seo.logo.url }}" type="image/png" />
+{% else %}
+	<link rel="icon" href="{% static 'images/default-logo.png' %}" type="image/png" />
+{% endif %}
+
+<meta name="description" content="{{ blog_seo.meta_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta name="keywords" content="{{ blog_seo.meta_keywords|default:'Dr. Günay Rəhimova, aritmoloq, kardioloq, ürək, aritmiya, ürək ritmi, kardiologiya, ürək həkimi, aritmiya müalicəsi, EKG, Holter' }}" />
+<link rel="canonical" href="{{ blog_seo.canonical_url|default:request.build_absolute_uri }}" />
+<meta name="robots" content="{% if blog_seo.no_index %}noindex{% else %}index{% endif %}, {% if blog_seo.no_follow %}nofollow{% else %}follow{% endif %}" />
+
+<!-- Open Graph Meta -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi" />
+<meta property="og:title" content="{{ blog_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta property="og:description" content="{{ blog_seo.og_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% if blog_seo %}
+	<meta property="og:image" content="{{ blog_seo.og_image }}" />
+	<meta property="og:image:alt" content="{{ blog_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% endif %}
+<meta property="og:url" content="{{ blog_seo.canonical_url|default:request.build_absolute_uri }}" />
+
+<!-- Twitter Meta -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@alisaclub" />
+<meta name="twitter:title" content="{{ blog_seo.og_title|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+<meta name="twitter:description" content="{{ blog_seo.og_description|default:'Dr. Günay Rəhimova | Aritmoloq və Kardiologiya Mütəxəssisi' }}" />
+{% if blog_seo %}
+	<meta name="twitter:image" content="{{ blog_seo.twitter_image }}" />
+{% endif %}
+
+<meta name="author" content="Dr. Günay Rəhimova" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="theme-color" content="#2196f3" />
+{% endblock %}
+{% block content %}
+ <!-- Hero Section Start -->
+        <section class="bg-secondary pt-20">
+            <div class="max-w-1075 mx-auto banner-contents" data-aos="flip-down" data-aos-delay="300">
+                <div class="grid grid-cols-1">
+                    <h4 class="text-dark fw-bold font-Syne leading-snug banner-title max-w-950 mb-12">
+                        {{ blog_post.title }}
+                    </h4>
+                    {% if blog_post.banner_image %}
+                    <img class="w-100 rounded-20 mb-9" src="{{ blog_post.banner_image.url }}" alt="{{ blog_post.title }}">
+                    {% elif blog_post.image %}
+                    <img class="w-100 rounded-20 mb-9" src="{{ blog_post.image.url }}" alt="{{ blog_post.title }}">
+                    {% else %}
+                    <img class="w-100 rounded-20 mb-9" src="{% static 'assets/images/blog-details/banner2.png' %}" alt="banner">
+                    {% endif %}
+                </div>
+
+            </div>
+        </section>
+        <!-- Hero Section End -->
+
+
+        <section class="bg-white blog-details-section pb-120">
+            <div class="max-w-1075 mx-auto banner-contents">
+
+                <div class="grid grid-cols-1 mb-12">
+
+                    <ul class="d-flex flex-wrap list-unstyled blog-clients-info">
+                        {% if blog_post.author_name %}
+                        <li class="d-flex flex-wrap gap-3">
+                            {% if blog_post.author_image %}
+                            <img class="align-self-start" src="{{ blog_post.author_image.url }}" alt="{{ blog_post.author_name }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 50%;">
+                            {% else %}
+                            <img class="align-self-start" src="{% static 'assets/images/blog-details/user.png' %}" alt="user image">
+                            {% endif %}
+                            <div class="flex-1 d-flex flex-column gap-3">
+                                <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Müəllif</span>
+                                <h2 class="text-dark text-15 fw-bold font-sans leading-none">{{ blog_post.author_name }}</h2>
+                            </div>
+                        </li>
+                        {% endif %}
+                        {% if blog_post.category %}
+                        <li class="d-d-flex flex-wrap flex-column gap-3">
+                            <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Kateqoriya</span>
+                            <h4 class="text-dark text-15 fw-bold font-sans leading-none">{{ blog_post.category }}
+                            </h4>
+                        </li>
+                        {% endif %}
+                        {% if blog_post.published_date %}
+                        <li class="d-d-flex flex-wrap flex-column gap-3">
+                            <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Tarix</span>
+                            <h4 class="text-dark text-15 fw-bold font-sans leading-none">{{ blog_post.published_date|date:"d/m/Y" }}</h4>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <!-- Main Content -->
+                <div class="blog-content">
+                    {{ blog_post.description|safe }}
+                </div>
+
+                <div class="d-inline-flex justify-content-between flex-column flex-md-row gap-4 gap-md-0 w-100">
+                    <div class="d-inline-flex gap-4 align-items-center">
+                        <span class="text-black-text-800 text-sm fw-normal font-Inter leading-tight">Paylaş:</span>
+                        <ul class="d-inline-flex gap-sm-4 list-unstyled p-0 m-0">
+                            <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Facebook-da paylaş"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ blog_post.title|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="Twitter-də paylaş"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="https://wa.me/?text={{ blog_post.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="WhatsApp-da paylaş"><i class="fab fa-whatsapp"></i></a></li>
+                            <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank" rel="noopener noreferrer" class="blog-social-link" title="LinkedIn-də paylaş"><i class="fab fa-linkedin-in"></i></a></li>
+                        </ul>
+                    </div>
+                    {% if blog_post.tags.all %}
+                    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-md-end">
+                        {% for tag in blog_post.tags.all %}
+                            <span class="text-xs fw-medium font-Inter leading-none px-4 py-2 rounded-40 portfolio-tag-link">{{ tag.name }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                                            
+                                
+                      
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section Start -->
+        {% if related_posts %}
+        <section class="bg-white pb-120">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-12" data-aos="flip-down">
+                        <div class="fw-bold font-Syne text-center leading-none flex flex-wrap flex-column gap-y-2 mb-10">
+                            <span class="text-warning text-xl">Blog</span>
+                            <h3 class="section-title text-dark">
+                                Əlaqəli
+                                <span class="position-relative circle-shape blog-shape-inner">yaz</span>ılar
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-grid">
+                    {% for post in related_posts %}
+                    <!-- Blog Item Start -->
+                    <div class="blog-item" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                        <div class="rounded-20 overflow-hidden mb-6">
+                            {% if post.image %}
+                            <img class="w-100" src="{{ post.image.url }}" alt="{{ post.title }}">
+                            {% else %}
+                            <img class="w-100" src="{% static 'assets/images/blog/blog1.png' %}" alt="blog image">
+                            {% endif %}
+                        </div>
+                        <div class="d-flex flex-wrap flex-column gap-3">
+                            <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 p-0 list-unstyled m-0">
+                                {% if post.category %}
+                                <li class="blog-meta-item">
+                                    <a href="#">{{ post.category }}</a>
+                                </li>
+                                {% endif %}
+                                {% if post.published_date %}
+                                <li class="blog-meta-item">
+                                    <a href="#">{{ post.published_date|date:"d M Y" }}</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                                <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                    <a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a>
+                                </h4>
+                                <a href="{% url 'blog_detail' post.slug %}">
+                                    <svg class="animate-arrow-up" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Blog Item End -->
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+        {% endif %}
+{% endblock %}

@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section style="margin-top: 1rem;" class="bg-white pt-20 pb-120">
+    <div class="container">
+
+        <!-- Başlıq -->
+        <div class="row">
+            <div class="col-12" data-aos="flip-down" data-aos-delay="400">
+                <div class="fw-bold font-Syne text-center leading-none d-flex flex-wrap flex-column gap-y-2 mb-10">
+                    <span class="text-warning text-xl">{% if blog_section and blog_section.blog_subtitle %}{{ blog_section.blog_subtitle }}{% else %}Blog{% endif %}</span>
+                    <h3 class="section-title text-dark">
+                        {% if blog_section and blog_section.blog_title %}{{ blog_section.blog_title }}{% else %}Ürək Sağlamlığı <span class="position-relative circle-shape blog-shape-inner">Mə</span>qalələri{% endif %}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid">
+            {% if blog_posts %}
+                {% for post in blog_posts %}
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="{% widthratio forloop.counter|add:2 1 200 %}">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        {% if post.image %}
+                        <img class="w-100" src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="{{ post.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            {% if post.category %}
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">{{ post.category }}</a>
+                            </li>
+                            {% endif %}
+                            {% if post.published_date %}
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">{{ post.published_date|date:"d F Y" }}</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="{% url 'blog_detail' post.pk %}" class="text-dark hover:text-primary transition-colors">
+                                    {{ post.title }}
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="{% url 'blog_detail' post.pk %}">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Blog 1: Aritmiya nədir? -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="600">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Aritmiya nədir?">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Aritmiya</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">31 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Aritmiya nədir? Ürək ritm pozğunluqlarının növləri və simptomları
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 2: EKQ nəticələri -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="800">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="EKQ nəticələri">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Diaqnostika</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">30 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    EKQ nəticələrini necə oxumaq olar? Ən çox rast gəlinən dəyişikliklər
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 3: Holter monitorinqi -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="1000">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Holter monitorinqi">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Monitorinq</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">28 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Holter monitorinqi: 24 saat ərzində ürəyinizi necə izləyirik?
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 4: Kateter ablasiyası -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="1200">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Kateter ablasiyası">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Müalicə</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">25 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Kateter ablasiyası: Aritmiyanın daimi müalicəsi – necə keçirilir?
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 5: Stress test -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="400">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Stress test">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Diaqnostika</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">22 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Stress test: Ürəyin yükə reaksiyası – nəyi göstərir?
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 6: Pacemaker -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="600">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Pacemaker">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">İmplantasiya</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">20 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Pacemaker: Həyat qurtaran cihaz – kimə lazımdır?
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 7: Online konsultasiya -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="800">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Online konsultasiya">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Onlayn</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">18 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Online konsultasiya: EKQ və Holter nəticələrini uzaqdan təhlil edin
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 8: Ürək sağlamlığı məsləhətləri -->
+                <div class="blog-item" data-aos="zoom-in-up" data-aos-delay="1000">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Ürək sağlamlığı">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted hover:text-primary transition-colors">Məsləhətlər</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">15 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#" class="text-dark hover:text-primary transition-colors">
+                                    Ürəyinizi qorumaq üçün 10 qızıl qayda – hər gün tətbiq edin
+                                </a>
+                            </h4>
+                            <a class="animate-arrow-up" href="#">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Daha çox məqalələr üçün düymə -->
+        <!-- <div class="text-center mt-12">
+            <a href="#" class="btn-primary d-inline-flex align-items-center px-5 py-3 rounded-pill">
+                Bütün Məqalələr
+                <svg class="ms-2" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div> -->
+
+    </div>
+</section>
+{% endblock %}

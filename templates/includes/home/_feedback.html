@@ -1,0 +1,133 @@
+{% load static %}
+<section class="bg-white py-120 testimonial" data-aos="fade-up" data-aos-delay="400">
+    <div class="testimonial-space-left px-8">
+        <div class="d-flex flex-column testimonial-gap flex-xl-row">
+
+            <!-- Başlıq -->
+            <div class="fw-bold font-Syne leading-none d-flex flex-wrap flex-column gap-y-2 mb-10 testimonial-title-section">
+                <span class="text-warning text-xl">Rəylər</span>
+                <h3 class="d-inline-block section-title text-dark">
+                    <span class="position-relative circle-shape testimonial-shape">Pa</span>siyent
+                    <br class="d-none d-xl-inline-block" /> rəyləri
+                </h3>
+            </div>
+
+            <!-- Swiper Slider (Sağ və Sol Oxlar Silinib) -->
+            <div class="swiper w-100">
+                <div class="swiper-wrapper">
+                    {% if testimonials %}
+                        {% for testimonial in testimonials %}
+                        <div class="swiper-slide">
+                            <span class="d-inline-block qotation-icon">
+                                <i class="fas fa-quote-left text-dark" style="font-size: 42px; opacity: 0.9;"></i>
+                            </span>
+                            <p class="testimonial-texts fw-bold font-Syne mt-4">
+                                "{{ testimonial.text }}"
+                            </p>
+                            <h4 class="d-flex flex-wrap align-items-center gap-4 text-dark testimonial-qotation-name font-Syne">
+                                <span>
+                                    <svg width="48" height="2" viewBox="0 0 48 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H48" stroke="#080808" stroke-opacity="0.4" />
+                                    </svg>
+                                </span> 
+                                {{ testimonial.author_name }}
+                            </h4>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Default rəylər -->
+                        <div class="swiper-slide">
+                            <span class="d-inline-block qotation-icon">
+                                <i class="fas fa-quote-left text-dark" style="font-size: 42px; opacity: 0.9;"></i>
+                            </span>
+                            <p class="testimonial-texts fw-bold font-Syne mt-4">
+                                "Dr. Günay Rəhimova sayəsində ürək ritmim tam bərpa olundu. 
+                                Kateter ablasiyası əməliyyatı çox uğurlu keçdi. 
+                                Hər şey çox peşəkar, sakit və inamla izah edildi. 
+                                Təşəkkürlər!"
+                            </p>
+                            <h4 class="d-flex flex-wrap align-items-center gap-4 text-dark testimonial-qotation-name font-Syne">
+                                <span>
+                                    <svg width="48" height="2" viewBox="0 0 48 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H48" stroke="#080808" stroke-opacity="0.4" />
+                                    </svg>
+                                </span> 
+                                Elçin Məmmədov
+                            </h4>
+                        </div>
+                        <div class="swiper-slide">
+                            <span class="d-inline-block qotation-icon">
+                                <i class="fas fa-quote-left text-dark" style="font-size: 42px; opacity: 0.9;"></i>
+                            </span>
+                            <p class="testimonial-texts fw-bold font-Syne mt-4">
+                                "Pacemaker implantasiyasından sonra həyatım dəyişdi. 
+                                Dr. Günay hər addımı ətraflı izah etdi, qorxumu aradan qaldırdı. 
+                                İndi aktiv həyat sürürəm. Çox sağ olun!"
+                            </p>
+                            <h4 class="d-flex flex-wrap align-items-center gap-4 text-dark testimonial-qotation-name font-Syne">
+                                <span>
+                                    <svg width="48" height="2" viewBox="0 0 48 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H48" stroke="#080808" stroke-opacity="0.4" />
+                                    </svg>
+                                </span> 
+                                Aygün Quliyeva
+                            </h4>
+                        </div>
+                        <div class="swiper-slide">
+                            <span class="d-inline-block qotation-icon">
+                                <i class="fas fa-quote-left text-dark" style="font-size: 42px; opacity: 0.9;"></i>
+                            </span>
+                            <p class="testimonial-texts fw-bold font-Syne mt-4">
+                                "Aritmiya diaqnozu qoyulduqda çox narahat idim. 
+                                Dr. Günay Rəhimova ilə konsultasiya hər şeyi dəyişdi. 
+                                Elektrofizioloji müayinə və müalicə planı çox dəqiq idi. 
+                                İndi özümü əla hiss edirəm."
+                            </p>
+                            <h4 class="d-flex flex-wrap align-items-center gap-4 text-dark testimonial-qotation-name font-Syne">
+                                <span>
+                                    <svg width="48" height="2" viewBox="0 0 48 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H48" stroke="#080808" stroke-opacity="0.4" />
+                                    </svg>
+                                </span> 
+                                Rəşad Əliyev
+                            </h4>
+                        </div>
+                        <div class="swiper-slide">
+                            <span class="d-inline-block qotation-icon">
+                                <i class="fas fa-quote-left text-dark" style="font-size: 42px; opacity: 0.9;"></i>
+                            </span>
+                            <p class="testimonial-texts fw-bold font-Syne mt-4">
+                                "Kardioversiya proseduru çox sürətli və təhlükəsiz keçdi. 
+                                Dr. Günay və komandası hər şeyi mükəmməl təşkil etdi. 
+                                Ürəyim artıq normal ritmdə işləyir. Tövsiyə edirəm!"
+                            </p>
+                            <h4 class="d-flex flex-wrap align-items-center gap-4 text-dark testimonial-qotation-name font-Syne">
+                                <span>
+                                    <svg width="48" height="2" viewBox="0 0 48 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M0 1H48" stroke="#080808" stroke-opacity="0.4" />
+                                    </svg>
+                                </span> 
+                                Səbinə Hüseynova
+                            </h4>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- YALNIZ Nöqtələr (Pagination) -->
+                <div class="swiper-pagination mt-4"></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Font Awesome CDN (HEAD bölməsinə əlavə edin) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

@@ -1,0 +1,166 @@
+{% load static %}
+<section class="bg-white py-120">
+    <div class="container">
+
+        <!-- Başlıq -->
+        <div class="row">
+            <div class="col-12" data-aos="fade-up" data-aos-delay="500">
+                <div class="fw-bold font-Syne text-center leading-none d-flex flex-wrap flex-column gap-y-2 mb-10">
+                    <span class="text-warning text-xl">{% if blog_section and blog_section.home_subtitle %}{{ blog_section.home_subtitle }}{% else %}Bloq{% endif %}</span>
+                    <h3 class="section-title text-dark position-relative">
+                        {% if blog_section and blog_section.home_title %}{{ blog_section.home_title }}{% else %}Mənim bloqlarım{% endif %}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Qutu -->
+        <div class="blog-grid">
+            {% if blog_posts %}
+                {% for post in blog_posts %}
+                <div class="blog-item" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:1 }}00">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        {% if post.image %}
+                        <img class="w-100" src="{{ post.image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="{{ post.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 gap-3">
+                            {% if post.category %}
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">{{ post.category }}</a>
+                            </li>
+                            {% endif %}
+                            {% if post.published_date %}
+                            <li class="blog-meta-item">
+                                <a href="{% if post.slug %}{% url 'blog_detail' post.slug %}{% else %}#{% endif %}" class="text-muted">{{ post.published_date|date:"d F Y" }}</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="{% if post.slug %}{% url 'blog_detail' post.slug %}{% else %}#{% endif %}" {% if not post.slug %}title="Bu yazı üçün etiket tapılmadı"{% endif %}>
+                                    {{ post.title }}
+                                </a>
+                            </h4>
+                            <a href="{% if post.slug %}{% url 'blog_detail' post.slug %}{% else %}#{% endif %}" class="animate-arrow-up" {% if not post.slug %}title="Bu yazı üçün etiket tapılmadı"{% endif %}>
+                                <i class="fas fa-arrow-up {% if post.slug %}text-primary{% else %}text-muted{% endif %}"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Default blog yazıları -->
+                <div class="blog-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Aritmiya nədir?">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 gap-3">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">Aritmologiya</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">15 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#">
+                                    Aritmiya nədir? Ürək ritm pozğunluqlarının əsas növləri
+                                </a>
+                            </h4>
+                            <a href="#" class="animate-arrow-up">
+                                <i class="fas fa-arrow-up text-primary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Kateter ablasiyası">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 gap-3">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">Müalicə</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">10 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#">
+                                    Kateter ablasiyası: Aritmiyanın müasir müalicəsi
+                                </a>
+                            </h4>
+                            <a href="#" class="animate-arrow-up">
+                                <i class="fas fa-arrow-up text-primary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-item" data-aos="fade-up" data-aos-delay="700">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Pacemaker nədir?">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 gap-3">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">İmplantasiya</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">05 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#">
+                                    Pacemaker: Yavaş ürək ritmi üçün həyat qurtaran cihaz
+                                </a>
+                            </h4>
+                            <a href="#" class="animate-arrow-up">
+                                <i class="fas fa-arrow-up text-primary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-item" data-aos="fade-up" data-aos-delay="900">
+                    <div class="rounded-20 overflow-hidden mb-6">
+                        <img class="w-100" src="https://i.pinimg.com/originals/9d/6b/d8/9d6bd837201f68fcd7f1465296c83c3d.jpg" alt="Kardioversiya">
+                    </div>
+                    <div class="d-flex flex-wrap flex-column gap-3">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0 gap-3">
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">Təcili yardım</a>
+                            </li>
+                            <li class="blog-meta-item">
+                                <a href="#" class="text-muted">01 Oktyabr 2025</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between align-items-end text-dark blog-title-section">
+                            <h4 class="fw-bold font-Syne transition-all leading-8 blog-title">
+                                <a href="#">
+                                    Kardioversiya: Ürək ritmini elektrik şoku ilə bərpa etmək
+                                </a>
+                            </h4>
+                            <a href="#" class="animate-arrow-up">
+                                <i class="fas fa-arrow-up text-primary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Font Awesome CDN (HEAD bölməsinə əlavə edin) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />

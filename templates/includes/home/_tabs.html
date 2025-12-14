@@ -1,0 +1,68 @@
+{% load static %}
+<section class="featured-properties py-120">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sol: Tab Menyu -->
+            <div class="col-12 col-lg-5 col-2xl-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="fw-bold font-Syne leading-none d-flex flex-wrap flex-column gap-y-2 mb-4">
+                    <span class="text-warning text-xl">{{ feature_section.title|default:"Üstünlüklər" }}</span>
+                    <h3 class="section-title circle-shape text-dark position-relative">
+                        {{ feature_section.subtitle|default:"Niyə məni seçməlisiniz?" }}
+                    </h3>
+                </div>
+
+                <div class="tabs nav nav-pills flex-wrap flex-lg-column gap-2">
+                    {% for tab in feature_section.featuretab_set.all %}
+                    <button data-bs-toggle="pill" data-bs-target="#{{ tab.tab_id }}" 
+                            class="tab-btn justify-content-between align-items-center d-inline-flex {% if forloop.first %}active{% endif %}">
+                        {{ tab.title }}
+                        <span class="d-inline-block animate-arrow-up ms-2">
+                            <i class="fas fa-arrow-up"></i>
+                        </span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Sağ: Tab Məzmunu -->
+            <div class="col-12 col-lg-7 col-2xl-8 featured-properties-space-left" data-aos="fade-up" data-aos-delay="600">
+                <div class="tab-content">
+                    {% for tab in feature_section.featuretab_set.all %}
+                    <div id="{{ tab.tab_id }}" class="tab-pane fade {% if forloop.first %}show active{% endif %} position-relative">
+                        <div class="tab-contents">
+                            <h4 class="text-dark text-2xl fw-bold font-Syne mb-4">{{ tab.heading }}</h4>
+                            {% if tab.description %}
+                            <div class="paragraph mb-5">
+                                {{ tab.description|linebreaks }}
+                            </div>
+                            {% endif %}
+
+                            {% if tab.featureitem_set.exists %}
+                            <ul class="flex-column gap-3 d-inline-flex list-unstyled p-0">
+                                {% for item in tab.featureitem_set.all %}
+                                <li class="gap-10 d-inline-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="text-dark fw-medium">{{ item.text }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Dekorativ Element -->
+                <span class="d-flex justify-content-end mt-14">
+                    <i class="fas fa-stethoscope text-primary" style="font-size: 48px; opacity: 0.1;"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Font Awesome CDN (HEAD bölməsinə əlavə edin) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />

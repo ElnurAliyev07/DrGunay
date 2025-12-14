@@ -1,0 +1,476 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<head>
+{% block meta %}
+<title>{{ seo_data.seo_title|default:"Günay Rəhimova - Aritmoloq" }}</title>
+
+{% if seo_data.logo %}
+    <link rel="icon" href="{{ seo_data.logo }}" type="image/png" />
+{% else %}
+    <link rel="icon" href="{% static 'images/default-logo.png' %}" type="image/png" />
+{% endif %}
+
+<meta name="description" content="{{ seo_data.seo_description|default:'Günay Rəhimova, ixtisaslaşmış aritmoloq, ürək ritm pozğunluqları və aritmiya üzrə mütəxəssisdir.' }}" />
+<meta name="keywords" content="{{ seo_data.meta_keywords|default:'Günay Rəhimova, aritmoloq, kardioloq, ürək, aritmiya, kardiologiya' }}" />
+<link rel="canonical" href="{{ seo_data.canonical_url|default:request.build_absolute_uri }}" />
+<meta name="robots" content="{% if seo_data.no_index %}noindex{% else %}index{% endif %}, {% if seo_data.no_follow %}nofollow{% else %}follow{% endif %}" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Günay Rəhimova - Aritmoloq" />
+<meta property="og:title" content="{{ seo_data.og_title|default:seo_data.seo_title|default:'Günay Rəhimova - Aritmoloq' }}" />
+<meta property="og:description" content="{{ seo_data.og_description|default:seo_data.seo_description|default:'Günay Rəhimova, ürək ritm pozğunluqları və aritmiyalar üzrə ixtisaslaşmış həkimdir.' }}" />
+<meta property="og:image" content="{{ seo_data.og_image }}" />
+<meta property="og:image:alt" content="{{ seo_data.og_title|default:seo_data.seo_title|default:'Günay Rəhimova - Aritmoloq' }}" />
+<meta property="og:url" content="{{ seo_data.canonical_url|default:request.build_absolute_uri }}" />
+
+<!-- Twitter Meta -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ seo_data.og_title|default:seo_data.seo_title|default:'Günay Rəhimova - Aritmoloq' }}" />
+<meta name="twitter:description" content="{{ seo_data.og_description|default:seo_data.seo_description|default:'Günay Rəhimova, ixtisaslaşmış aritmoloq və kardioloqdur.' }}" />
+<meta name="twitter:image" content="{{ seo_data.og_image }}" />
+
+<meta name="author" content="Günay Rəhimova" />
+<meta name="theme-color" content="#2196f3" />
+{% endblock %}
+
+
+
+
+    <!-- Font CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100;0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;0,9..40,1000;1,9..40,100;1,9..40,200;1,9..40,300;1,9..40,400;1,9..40,500;1,9..40,600;1,9..40,700;1,9..40,800;1,9..40,900;1,9..40,1000&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS (Bootstrap & Icon Font) -->
+    <link rel="stylesheet" href="{% static 'assets/css/vendor/bootstrap.min.css' %}">
+
+    <!-- Plugins CSS (All Plugins Files) -->
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/plugins/swiper-bundle.min.css' %}">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/pages/home.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- 🔥 MOBİL RAND EVU DÜYMƏSİ ÜÇÜN CSS 🔥 -->
+    <style>
+        /* Mobil üçün: Header-də "Randevu Al" düyməsini gizlət */
+        @media (max-width: 991.98px) {
+            .contact-link {
+                display: none !important;
+            }
+        }
+
+        /* Offcanvas footer düymələri */
+        .offcanvas-footer-actions {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: auto;
+        }
+
+        .offcanvas-randevu-btn,
+        .offcanvas-phone-btn {
+            transition: all 0.3s ease;
+        }
+
+        .offcanvas-randevu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4) !important;
+        }
+
+        .offcanvas-phone-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3) !important;
+        }
+
+        /* Shine effekti */
+        .offcanvas-randevu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+            z-index: 1;
+        }
+
+        .offcanvas-randevu-btn:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overflow-x-hidden">
+        <!-- Header start -->
+        <header id="sticky-header" class="header position-absolute left-0 top-0 w-100 z-3">
+            <div class="d-flex justify-content-between header-inner">
+                <div class="header-border-bottom d-flex align-items-center justify-content-between flex-grow-1">
+                    <a href="{% url 'home' %}">
+                        {% if logo %}
+                        <img style="width: 165px; height: 65px;" src="{{ logo.image.url }}" alt="logo">
+                        {% else %}
+                        <img style="width: 165px; height: 65px;" src="{% static 'assets/images/logo/logos.png' %}" alt="logo">
+                        {% endif %}
+                    </a>
+
+                    <!-- 🔥 MAS AÜSTÜ ÜÇÜN: Randevu Al (Mobil üçün gizli) 🔥 -->
+                    <a href="{% url 'contact' %}" class="d-none d-lg-flex align-items-center flex-wrap fw-bold text-dark lh-1 contact-link">Randevu Al
+                        <span class="animate-arrow-up">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="offcanvas-toggle" class="bg-dark border-0 offcanvas-toggle" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="8" width="18" height="2" fill="white" />
+                        <rect x="3" y="14" width="18" height="2" fill="white" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 🔥 MOBİL SIDEBAR - RAND EVU DÜYMƏSİ BURADA! 🔥 -->
+        <div id="offcanvas" class="offcanvas offcanvas-end bg-dark d-flex flex-wrap flex-column justify-content-between">
+            <!-- Header & Close Button -->
+            <div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center offcanvas-header px-4 pt-4">
+                    <a href="{% url 'home' %}">
+                        {% if logo %}
+                        <img src="{{ logo.image.url }}" alt="">
+                        {% else %}
+                        <img style="width: 165px; height: 65px;" src="{% static 'assets/images/logo/logos.png' %}" alt="">
+                        {% endif %}
+                    </a>
+                    <button id="offcanvas-close" class="offcanvas-close bg-primary border-0" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.2803 4.71967C19.5732 5.01256 19.5732 5.48744 19.2803 5.78033L5.78033 19.2803C5.48744 19.5732 5.01256 19.5732 4.71967 19.2803C4.42678 18.9874 4.42678 18.5126 4.71967 18.2197L18.2197 4.71967C18.5126 4.42678 18.9874 4.42678 19.2803 4.71967Z" fill="white" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.71967 4.71967C5.01256 4.42678 5.48744 4.42678 5.78033 4.71967L19.2803 18.2197C19.5732 18.5126 19.5732 18.9874 19.2803 19.2803C18.9874 19.5732 18.5126 19.5732 18.2197 19.2803L4.71967 5.78033C4.42678 5.48744 4.42678 5.01256 4.71967 4.71967Z" fill="white" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="offcanvas-nav d-flex flex-wrap flex-column justify-content-between px-4 pb-6">
+                    <ul class="offcanvas-menu p-0 list-unstyled">
+                        <li class="offcanvas-menu-item">
+                            <a href="{% url 'home' %}" class="text-white text-xl fw-bold font-Syne leading-none d-flex flex-wrap align-items-center justify-content-between offcanvas-menu-link">Ana Səhifə
+                                <span class="d-inline-block animate-arrow-up">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="{% url 'about' %}" class="text-white text-xl fw-bold font-Syne leading-none d-flex flex-wrap align-items-center justify-content-between offcanvas-menu-link">Haqqımda
+                                <span class="d-inline-block animate-arrow-up">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="{% url 'services' %}" class="text-white text-xl fw-bold font-Syne leading-none d-flex flex-wrap align-items-center justify-content-between offcanvas-menu-link">Xidmətlər
+                                <span class="d-inline-block animate-arrow-up">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="{% url 'blog' %}" class="text-white text-xl fw-bold font-Syne leading-none d-flex flex-wrap align-items-center justify-content-between offcanvas-menu-link">Bloq
+                                <span class="d-inline-block animate-arrow-up">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="{% url 'contact' %}" class="text-white text-xl fw-bold font-Syne leading-none d-flex flex-wrap align-items-center justify-content-between offcanvas-menu-link">Əlaqə
+                                <span class="d-inline-block animate-arrow-up">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- 🔥🎉 MOBİL ÜÇÜN: RAND EVU AL + TELEFON DÜYMƏLƏRİ 🎉🔥 -->
+            <div class="offcanvas-footer-actions px-4 pb-6 d-block d-md-none">
+                <!-- 1. Randevu Al Düyməsi (ƏN BÖYÜK və SARALILANAN) -->
+                <a href="{% url 'contact' %}" 
+   class="offcanvas-randevu-btn d-inline-flex align-items-center justify-content-center gap-2 
+          fw-bold text-white font-Syne bg-dark py-3 px-5 rounded-3 shadow-lg text-decoration-none w-100">
+    <span class="position-relative z-2 d-flex align-items-center gap-2">
+        📅 <span>Randevu Al</span>
+    </span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</a>
+
+
+                <!-- 2. Birbaşa Zəng Düyməsi -->
+               <a href="tel:+994501234567" 
+   class="offcanvas-phone-btn d-inline-flex align-items-center justify-content-center gap-2 
+          fw-bold text-white font-Syne bg-dark py-3 px-5 rounded-3 shadow-lg text-decoration-none w-100">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 15.5465C19.7248 16.6714 18.2709 17.5688 16.6814 18.1793C16.0204 18.4578 15.3082 18.5896 14.5833 18.5618C12.8962 18.4902 11.3333 17.2812 10.4167 15.5417C9.89583 14.8125 9.58333 14.0208 9.5 13.2083C9.38125 12.2083 9.5625 11.1875 10.0417 10.25C10.6042 9.16667 11.5208 8.27083 12.6667 7.6875C13.6667 7.1875 14.8125 7.02083 15.8958 7.29167C16.8125 7.5625 17.6667 8.14583 18.3333 8.97917C19.3542 10.0417 19.9583 11.3542 20.1458 12.8125C20.2708 13.6875 20.1875 14.6042 19.8333 15.4583C19.7188 15.7292 19.5625 16 19.375 16.2708C19.1667 16.5625 19.0417 16.8958 19 17.25C19.0417 17.75 19.2708 18.2292 19.6875 18.5625C20.1042 18.8958 20.6042 19.1042 21 19.1875V15.5465Z" 
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.99999 4.99996C6.99999 4.17159 7.21003 3.36085 7.58578 2.63492C7.96154 1.909 8.4892 1.29956 9.11935 0.842254C9.74949 0.385 10.4604 0.107422 11.1927 0.0291589C11.925 0.0491089 12.6389 0.335707 13.2731 0.804692C13.9074 1.27368 14.4419 1.89635 14.8304 2.62992C15.2189 3.36349 15.4439 4.18292 15.4999 5.02079C15.5833 6.89583 14.9375 8.70833 13.7083 10.2292C12.4792 11.75 10.8125 12.8125 9 13.3542C7.1875 13.8958 5.27083 13.9375 3.5 13.4792C1.72917 13.0208 0.229167 12.0208 0.229167 12.0208L6.99999 4.99996Z" 
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    {% if contact %}
+    <span>{{ contact.phone }}</span>
+    {% else %}
+    <span>+994 50 123 45 67</span>
+    {% endif %}
+</a>
+
+            </div>
+
+            <!-- Social Links -->
+            <nav class="px-4 pb-6">
+                <ul class="d-flex flex-wrap gap-x-4 align-items-center offcanvas-social-links p-0 list-unstyled justify-content-center">
+                    <li><a href="#" class="text-white transition-all">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.443 5.3501C8.082 5.3501 8.673 5.4001 9.213 5.5481C9.754 5.6471 10.197 5.8451 10.59 6.0921C10.984 6.3401 11.279 6.6861 11.475 7.1311C11.672 7.5761 11.771 8.1211 11.771 8.7141C11.771 9.4071 11.623 10.0001 11.279 10.4451C10.984 10.8911 10.492 11.2861 9.902 11.5831C10.738 11.8311 11.377 12.2761 11.771 12.8701C12.164 13.4631 12.41 14.2051 12.41 15.0461C12.41 15.7391 12.262 16.3321 12.016 16.8271C11.771 17.3221 11.377 17.7671 10.934 18.0641C10.4528 18.3824 9.92083 18.6164 9.361 18.7561C8.771 18.9051 8.181 19.0041 7.591 19.0041H1V5.3501H7.443ZM7.049 10.8901C7.59 10.8901 8.033 10.7421 8.377 10.4951C8.721 10.2481 8.869 9.8021 8.869 9.2581C8.869 8.9611 8.819 8.6651 8.721 8.4671C8.623 8.2691 8.475 8.1201 8.279 7.9721C8.082 7.8731 7.885 7.7741 7.639 7.7251C7.393 7.6751 7.148 7.6751 6.852 7.6751H4V10.8911H7.05L7.049 10.8901ZM7.197 16.7281C7.492 16.7281 7.787 16.6781 8.033 16.6291C8.279 16.5791 8.525 16.4811 8.721 16.3321C8.92138 16.1873 9.08903 16.002 9.213 15.7881C9.311 15.5411 9.41 15.2441 9.41 14.8981C9.41 14.2051 9.213 13.7111 8.82 13.3641C8.426 13.0671 7.885 12.9191 7.246 12.9191H4V16.7291L7.197 16.7281ZM16.689 16.6781C17.082 17.0741 17.672 17.2721 18.459 17.2721C19 17.2721 19.492 17.1241 19.885 16.8771C20.279 16.5801 20.525 16.2831 20.623 15.9871H23.033C22.639 17.1731 22.049 18.0141 21.263 18.5591C20.475 19.0531 19.541 19.3501 18.41 19.3501C17.6864 19.3523 16.9688 19.218 16.295 18.9541C15.6887 18.7267 15.148 18.353 14.721 17.8661C14.2643 17.4107 13.9267 16.8498 13.738 16.2331C13.492 15.5901 13.393 14.8981 13.393 14.1061C13.393 13.3641 13.492 12.6721 13.738 12.0281C13.9749 11.4085 14.3252 10.8384 14.771 10.3471C15.2201 9.88594 15.7543 9.51613 16.344 9.2581C17.0007 8.99416 17.7022 8.85969 18.41 8.8621C19.246 8.8621 19.984 9.0111 20.623 9.3571C21.263 9.7031 21.754 10.0991 22.147 10.6931C22.541 11.2371 22.837 11.8801 23.033 12.5731C23.131 13.2651 23.18 13.9581 23.131 14.7491H16C16 15.5411 16.295 16.2831 16.689 16.6791V16.6781ZM19.787 11.4841C19.443 11.1381 18.902 10.9401 18.262 10.9401C17.82 10.9401 17.475 11.0401 17.18 11.1881C16.885 11.3361 16.689 11.5341 16.492 11.7321C16.311 11.9234 16.1912 12.1643 16.148 12.4241C16.098 12.6721 16.049 12.8701 16.049 13.0671H20.475C20.377 12.3251 20.131 11.8311 19.787 11.4841ZM15.459 6.2901H20.967V7.6261H15.46V6.2901H15.459Z" fill="currentColor" fill-opacity="0.9"></path>
+                        </svg>
+                    </a></li>
+                    <li><a href="#" class="text-white transition-all">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.94043 5.00002C6.94017 5.53046 6.7292 6.03906 6.35394 6.41394C5.97868 6.78883 5.46986 6.99929 4.93943 6.99902C4.409 6.99876 3.90039 6.78779 3.52551 6.41253C3.15062 6.03727 2.94016 5.52846 2.94043 4.99802C2.9407 4.46759 3.15166 3.95899 3.52692 3.5841C3.90218 3.20922 4.411 2.99876 4.94143 2.99902C5.47186 2.99929 5.98047 3.21026 6.35535 3.58552C6.73024 3.96078 6.9407 4.46959 6.94043 5.00002ZM7.00043 8.48002H3.00043V21H7.00043V8.48002ZM13.3204 8.48002H9.34043V21H13.2804V14.43C13.2804 10.77 18.0504 10.43 18.0504 14.43V21H22.0004V13.07C22.0004 6.90002 14.9404 7.13002 13.2804 10.16L13.3204 8.48002Z" fill="currentColor" fill-opacity="0.9"></path>
+                        </svg>
+                    </a></li>
+                    <li><a href="#" class="text-white transition-all">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.989 11.572C19.907 9.99792 19.3596 8.4836 18.416 7.221C18.1285 7.53061 17.8212 7.82123 17.496 8.091C16.4969 8.92086 15.3805 9.5982 14.183 10.101C14.35 10.451 14.503 10.79 14.638 11.11V11.113C14.665 11.174 14.688 11.231 14.732 11.342L14.749 11.382C16.262 11.212 17.858 11.275 19.405 11.485C19.611 11.512 19.805 11.541 19.989 11.572ZM10.604 4.122C11.5786 5.49516 12.4772 6.92062 13.296 8.392C14.519 7.91 15.53 7.302 16.344 6.625C16.674 6.351 16.938 6.093 17.14 5.87C15.701 4.65972 13.8803 3.99733 12 4C11.524 4 11.058 4.042 10.604 4.121V4.122ZM4.253 9.997C4.93423 9.97981 5.61464 9.93878 6.293 9.874C7.93264 9.72734 9.55828 9.4525 11.155 9.052C10.3205 7.60221 9.41956 6.19171 8.455 4.825C7.42472 5.3354 6.51626 6.06141 5.79124 6.95379C5.06623 7.84617 4.54162 8.88404 4.253 9.997ZM5.783 17.035C6.25195 16.3575 6.77894 15.7221 7.358 15.136C8.812 13.646 10.528 12.486 12.514 11.846L12.576 11.828C12.411 11.464 12.256 11.139 12.1 10.833C10.264 11.368 8.33 11.702 6.403 11.875C5.463 11.96 4.62 11.997 4 12.003C3.99815 13.8356 4.62722 15.6128 5.783 17.035ZM15.004 19.415C14.6184 17.4703 14.0725 15.5607 13.372 13.706C11.372 14.433 9.776 15.496 8.543 16.764C8.0454 17.2664 7.60382 17.8213 7.226 18.419C8.60481 19.4478 10.2797 20.0025 12 20C13.0299 20.0015 14.0504 19.8035 15.005 19.417L15.004 19.415ZM16.878 18.34C18.4393 17.1398 19.5028 15.4057 19.865 13.47C19.525 13.385 19.094 13.3 18.62 13.234C17.5661 13.0823 16.4968 13.0712 15.44 13.201C16.035 14.8799 16.5154 16.5961 16.878 18.34ZM12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22Z" fill="currentColor" fill-opacity="0.9"></path>
+                        </svg>
+                    </a></li>
+                    <li><a href="#" class="text-white transition-all">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C1.99977 14.0992 2.65958 16.1454 3.88679 17.8484C5.114 19.5515 6.84631 20.8249 8.83798 21.488C9.33798 21.575 9.52598 21.275 9.52598 21.012C9.52598 20.775 9.51298 19.988 9.51298 19.15C7.00098 19.613 6.35098 18.538 6.15098 17.975C6.03798 17.687 5.55098 16.8 5.12598 16.562C4.77598 16.375 4.27598 15.912 5.11298 15.9C5.90098 15.887 6.46298 16.625 6.65098 16.925C7.55098 18.437 8.98798 18.012 9.56298 17.75C9.65098 17.1 9.91298 16.663 10.201 16.413C7.97598 16.163 5.65098 15.3 5.65098 11.475C5.65098 10.387 6.03798 9.488 6.67598 8.788C6.57598 8.538 6.22598 7.513 6.77598 6.138C6.77598 6.138 7.61298 5.875 9.52598 7.162C10.3401 6.9364 11.1812 6.82302 12.026 6.825C12.876 6.825 13.726 6.937 14.526 7.162C16.439 5.862 17.276 6.138 17.276 6.138C17.826 7.513 17.476 8.538 17.376 8.788C18.013 9.488 18.401 10.375 18.401 11.475C18.401 15.313 16.064 16.163 13.839 16.413C14.201 16.725 14.514 17.325 14.514 18.263C14.514 19.6 14.501 20.675 14.501 21.013C14.501 21.275 14.689 21.587 15.189 21.487C17.1738 20.8166 18.8985 19.5408 20.1203 17.8389C21.3421 16.1371 21.9995 14.095 22 12C22 6.475 17.525 2 12 2H12.001Z" fill="currentColor" fill-opacity="0.9"></path>
+                        </svg>
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+
+        {% block content %}
+        {% endblock %}
+
+        <!-- Footer (Dəyişməz) -->
+        <footer class="footer bg-dark text-white">
+            <div class="container">
+                <div class="overflow-x-hidden" data-aos="flip-down" data-aos-delay="500">
+                    <div class="footer-grid">
+                        <!-- 1. Başlıq və Sosial Şəbəkələr -->
+                        <div class="pt-12">
+                            <h3 class="section-title text-white mb-0">
+                                <span class="position-relative circle-shape footer-shape">B</span>izimlə
+                                <br class="d-none d-lg-inline-block" />
+                                Əlaqə Saxlayın
+                            </h3>
+                            <div class="d-flex flex-wrap align-items-center mt-10">
+                                <span class="text-xl fw-bold font-Syne text-white">Bakı, Azərbaycan |</span>
+                                <div class="footer-social ms-3">
+                                    
+                                        <ul class="d-flex flex-wrap gap-x-4 align-items-center list-unstyled p-0 footer-social-links">
+									{% if social_links %} 
+    {% for item in social_links %}
+        {% if item.name in "whatsapp,youtube,instagram,facebook,linkedin,telegram" %}
+            <li>
+                {% if item.url %}
+                    <a href="{{ item.url }}"
+                       class="text-white footer-social-link hover:text-warning transition-colors"
+                       target="_blank"
+                       title="{{ item.get_name_display }}">
+                        <i class="{{ item.icon_class }}"></i>
+                    </a>
+                {% else %}
+                    <span class="text-white">
+                        <i class="{{ item.icon_class }}"></i>
+                    </span>
+                {% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+									{% else %}
+                                    <ul class="d-flex flex-wrap gap-x-4 align-items-center list-unstyled p-0 footer-social-links">
+                                        <li>
+                                            <a href="#" class="text-white footer-social-link hover:text-warning transition-colors" aria-label="Facebook">
+                                                <i class="fab fa-facebook-f"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="text-white footer-social-link hover:text-warning transition-colors" aria-label="Instagram">
+                                                <i class="fab fa-instagram"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="text-white footer-social-link hover:text-warning transition-colors" aria-label="WhatsApp">
+                                                <i class="fab fa-whatsapp"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="text-white footer-social-link hover:text-warning transition-colors" aria-label="Telegram">
+                                                <i class="fab fa-telegram-plane"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+     							{% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. E-poçt Kartı -->
+                        <div class="d-flex flex-column justify-content-between service-contact-card-footer">
+                            <h3 class="text-xl fw-bold font-Syne text-white">Randevu üçün yazın</h3>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 10px;">
+    {% if contact %}
+    <p class="text-2xl fw-bold font-Syne leading-none text-warning mb-0"
+       style="word-break: break-all; max-width: 100%; overflow-wrap: anywhere;">
+        {{ contact.email }}
+    </p>
+    <a href="mailto:{{ contact.email }}" class="text-white animate-arrow-up flex-shrink-0">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.6667 28.3334L28.3334 11.6667"
+                  stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.6667 11.6667H28.3334V28.3334"
+                  stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </a>
+                                {% else %}
+                                <p class="text-2xl fw-bold font-Syne leading-none text-warning">info@drrhimova.az</p>
+                                <a href="mailto:info@drrhimova.az" class="text-white animate-arrow-up">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.6667 28.3334L28.3334 11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M11.6667 11.6667H28.3334V28.3334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- 3. Telefon Kartı -->
+                        <div class="d-flex flex-column justify-content-between service-contact-card-footer">
+                            <h3 class="text-xl fw-bold font-Syne text-white">Zəng edin</h3>
+                            <div class="d-flex justify-content-between align-items-center">
+                                {% if contact %}
+                                <p class="text-2xl fw-bold font-Syne leading-none text-warning">{{ contact.phone }}</p>
+                                <a href="tel:{{ contact.phone }}" class="text-white animate-arrow-up">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.6667 28.3334L28.3334 11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M11.6667 11.6667H28.3334V28.3334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                {% else %}
+                                <p class="text-2xl fw-bold font-Syne leading-none text-warning">+994 50 123 45 67</p>
+                                <a href="tel:+994501234567" class="text-white animate-arrow-up">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.6667 28.3334L28.3334 11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M11.6667 11.6667H28.3334V28.3334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logo -->
+                    <div class="row mt-16">
+                        <div class="col-12">
+                            <div class="py-72 text-center">
+                                <svg class="w-100 w-md-75 w-lg-50" width="600" height="77" viewBox="0 0 600 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    {% if footer %}
+                                    <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#FFE9D9" font-family="Syne, sans-serif" font-size="48" font-weight="bold">
+                                        {{ footer.main_text }}
+                                    </text>
+                                    {% else %}
+                                    <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#FFE9D9" font-family="Syne, sans-serif" font-size="48" font-weight="bold">
+                                        Dr. Günay Rəhimova
+                                    </text>
+                                    {% endif %}
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copyright -->
+                    <div class="pt-6 copyright">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-sm-8 order-last order-sm-first">
+                                {% if footer %}
+						<p class="text-white text-lg fw-normal font-sans leading-7">{{ footer.copyright_text }}<a href="{{ footer.creation_url }}" target="_blank"> {{ footer.creation_text }}</a> Bütün Hüquqlar Qorunur.</p>
+                                
+                                {% else %}
+                                <p class="text-white text-lg fw-normal font-sans leading-7">
+                                    © 2025 Dr. Günay Rəhimova. <a href="https://mediamarketinq.az" target="_blank"> MediaMarketinq.az </a> Bütün Hüquqlar Qorunur.</p>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 col-sm-4 order-first order-sm-last">
+                                <div class="d-flex justify-content-end mb-2 mb-sm-0">
+                                    <a id="scrollUp" class="d-flex flex-wrap align-items-center gap-2 text-decoration-none" href="#" aria-label="Yuxarı qayıt">
+                                        <span class="text-white text-lg fw-normal font-sans leading-7 transition-all hover:text-warning">
+                                            Yuxarı qayıt
+                                        </span>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 19V5" stroke="#FFB646" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M19 12L12 5L5 12" stroke="#FFB646" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JS Files -->
+    <script src="{% static 'assets/js/vendor/modernizr-3.11.7.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/jquery-migrate-3.3.2.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/aos.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/jquery.waypoints.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+
+</html>
